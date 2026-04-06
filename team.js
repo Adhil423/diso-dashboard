@@ -132,9 +132,13 @@ function renderAssignedAlert(alert) {
     if (alert.status !== 'active') {
         const existingCard = document.getElementById(`alert-card-${alert.id}`);
         if(existingCard) existingCard.remove();
+        
         if(alertMarkers[alert.id]) {
-            map.removeLayer(alertMarkers[alert.id]);
-            delete alertMarkers[alert.id];
+            alertMarkers[alert.id].setStyle({ fillColor: '#10b981', color: '#fff' });
+            alertMarkers[alert.id].bindPopup(`<b>Resolved Incident</b><br/>${alert.message}`);
+        } else if (alert.latitude && alert.longitude) {
+            alertMarkers[alert.id] = L.circleMarker([alert.latitude, alert.longitude], { radius:12, fillColor:'#10b981', fillOpacity: 0.8, color:'#fff', weight:3 }).addTo(map);
+            alertMarkers[alert.id].bindPopup(`<b>Resolved Incident</b><br/>${alert.message}`);
         }
         return;
     }
@@ -162,8 +166,8 @@ function renderAssignedAlert(alert) {
              await supabase.from('alerts').update({ status: 'resolved' }).eq('id', alert.id);
              card.remove();
              if(alertMarkers[alert.id]) {
-                 map.removeLayer(alertMarkers[alert.id]);
-                 delete alertMarkers[alert.id];
+                 alertMarkers[alert.id].setStyle({ fillColor: '#10b981', color: '#fff' });
+                 alertMarkers[alert.id].bindPopup('<b>Resolved Incident</b>').openPopup();
              }
         });
         box.prepend(card);
@@ -176,8 +180,8 @@ function renderAssignedAlert(alert) {
     }
 }
 
-// Fetch existing assigned
-supabase.from('alerts').select('*').eq('assigned_team_name', teamName).eq('status', 'active').then(({data}) => {
+// Fetch existing assigned (pulls historical green alerts and active red alerts)
+supabase.from('alerts').select('*').eq('assigned_team_name', teamName).then(({data}) => {
     if(data) data.forEach(a => renderAssignedAlert(a));
 });
 
