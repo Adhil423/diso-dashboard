@@ -954,4 +954,45 @@ body {
   .mission-box, .feature-card {
     padding: 1.5rem;
   }
+  /* Team Portal Responsive Fixes */
+  .team-content-area {
+    flex-direction: column !important;
+    overflow-y: auto !important;
+  }
+  .team-content-area .map-section {
+    flex: none !important;
+    height: 40vh !important;
+    border-right: none !important;
+    border-bottom: 2px solid var(--border-color) !important;
+  }
+  .team-content-area .team-chat-panel {
+    border-radius: 0 !important;
+    border: none !important;
+    flex: 1 !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 50vh;
+  }
+}
+
+/* ========================================= */
+/* TEAM PORTAL DESKTOP CLASSES               */
+/* ========================================= */
+.team-content-area {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  flex-direction: row;
+}
+
+.team-content-area .map-section {
+  flex: 2;
+  position: relative;
+  border-right: 1px solid var(--border-color);
+}
+
+.team-content-area .team-chat-panel {
+  flex: 1;
+  border-radius: 0;
+  border: none;
 }
