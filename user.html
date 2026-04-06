@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DISO - Citizen Report</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .form-control {
+      width: 100%; padding: 0.75rem; margin-bottom: 1rem;
+      background: rgba(0,0,0,0.2); border: 1px solid var(--border-color);
+      color: white; border-radius: var(--radius-sm); outline: none;
+    }
+  </style>
+</head>
+<body style="padding: 2rem; display: flex; justify-content: center; align-items: flex-start; height: 100vh; overflow-y: auto;">
+  <div class="panel" style="max-width: 500px; width: 100%; margin-top: 2rem;">
+    <div class="panel-header" style="justify-content: center; position: relative;">
+      <button onclick="window.location.href='index.html'" style="position: absolute; left: 1rem; background:none; border:none; color:var(--text-secondary); cursor:pointer;">&larr; Back</button>
+      <h2 style="color: var(--accent-red)">Emergency Report</h2>
+    </div>
+    <div class="panel-content">
+      <form id="citizen-form">
+        <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary)">Your Name</label>
+        <input type="text" id="c-name" required class="form-control" placeholder="John Doe">
+        
+        <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary)">Phone Number</label>
+        <input type="text" id="c-phone" required class="form-control" placeholder="(555) 000-0000">
+        
+        <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary)">Incident Details</label>
+        <textarea id="c-desc" rows="4" required class="form-control" placeholder="Describe what is happening..."></textarea>
+        
+        <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary)">Attach Evidence (Photo)</label>
+        <input type="file" id="c-file" accept="image/*,video/*" class="form-control">
+        
+        <div style="display:flex; align-items:center; gap:1rem; margin-bottom: 1.5rem;">
+          <button type="button" id="c-gps-btn" class="settings-btn" style="flex:1;">Attach GPS Location</button>
+          <span id="gps-status" style="font-size:0.8rem; color:var(--text-secondary)">Not attached</span>
+        </div>
+
+        <button type="submit" id="c-submit" class="send-btn" style="width:100%; border-radius: var(--radius-sm); background: var(--accent-red)">
+          Send Immediate Alert
+        </button>
+      </form>
+    </div>
+  </div>
+  <script type="module" src="user.js"></script>
+</body>
+</html>
